@@ -1,0 +1,6 @@
+# DESI DR2 BAO, all tracers: 13 Gaussian measurements of D_V, D_M and D_H over r_d at 7 effective
+# redshifts. No nuisance parameters.
+
+# The official mean and covariance, relative to this folder (see data/SOURCE).
+mean_file: data/desi_gaussian_bao_ALL_GCcomb_mean.txt
+cov_file: data/desi_gaussian_bao_ALL_GCcomb_cov.txt

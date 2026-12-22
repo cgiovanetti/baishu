@@ -1,0 +1,30 @@
+# Planck 2018 high-ell TT,TE,EE (plik_lite) and ACT DR6 TT,TE,EE CMB-only (ACT-lite), as one likelihood:
+# P-ACT as published, Louis et al. 2025 (arXiv:2503.14452), Sec. 6.3, which uses Planck's plik_lite.
+# Planck is cut where ACT measures; ACT is used in full. ACT values from ACT's DR6-ACT-lite release
+# (act_dr6_cmbonly.py, yamls/act-lcdm.yaml, commit 627aeaf).
+
+# Under the Planck 2018 baseline release folder (.../baseline/plc_3.0).
+planck_clik_file: hi_l/plik_lite/plik_lite_v22_TTTEEE.clik
+
+# Planck's P-ACT cut: high-ell only at ell < 1000 in TT and ell < 600 in TE and EE. In
+# clipy's crop syntax, one command per spectrum (no "only", so each leaves the other spectra alone); a
+# bin is kept only if it lies entirely inside the range.
+planck_crop: ["TT 0 999", "TE 0 599", "EE 0 599"]
+
+# Under the candl_data clone.
+act_likelihood_file: candl_data/ACT_DR6_CMB_only_v0/ACT_DR6_CMB_only.yaml
+
+# ACT keeps a band power only if its window function is zero below this ell, per spectrum. 0 keeps every
+# bin: P-ACT as published, which neglects the remaining overlap with Planck, TT 576-999 and TE, EE 576-594
+# ("We neglect correlations in TT in the 600 < l < 1000 range where ACT and Planck overlap; the Planck
+# uncertainties are smaller in this angular range"). {TT: 1000, TE: 600, EE: 600} instead drops the ACT
+# bins that reach down to Planck's (9 in TT, 1 in TE and in EE), so no multipole enters both.
+act_ell_min: {TT: 0, TE: 0, EE: 0}
+
+# Floated nuisances, Planck's then ACT's: default value; Gaussian prior [mean, sigma], which in
+# frequentism becomes a penalty; and bounds [lo, hi] for the profiler or sampler. A_planck is shared by
+# every Planck likelihood, and each declares the same prior; LikelihoodCombination counts it once.
+nuisance:
+  A_planck: {default: 1.0, prior: [1.0, 0.0025], bounds: [0.9, 1.1]}   # Planck overall calibration
+  A_act:    {default: 1.0, prior: [1.0, 0.003],  bounds: [0.5, 1.5]}   # ACT overall calibration
+  P_act:    {default: 1.0,                       bounds: [0.9, 1.1]}   # ACT polarization efficiency

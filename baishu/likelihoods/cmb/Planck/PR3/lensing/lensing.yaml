@@ -1,0 +1,10 @@
+# Planck 2018 lensing, the CMB-dependent version for use with primary CMB data.
+
+# Under the Planck 2018 baseline release folder (.../baseline/plc_3.0).
+clik_file: lensing/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8.clik_lensing
+
+# Floated nuisances: default value; Gaussian prior [mean, sigma], which in frequentism becomes a
+# penalty; and bounds [lo, hi] for the profiler or sampler. A_planck is shared by every Planck
+# likelihood, and each declares the same prior; LikelihoodCombination counts it once.
+nuisance:
+  A_planck: {default: 1.0, prior: [1.0, 0.0025], bounds: [0.9, 1.1]}

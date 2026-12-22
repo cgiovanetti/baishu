@@ -1,0 +1,12 @@
+# ACT DR6 TT,TE,EE, CMB-only ("ACT-lite"): foregrounds marginalized, two nuisances. Through candl.
+
+# Under the candl_data clone.
+likelihood_file: candl_data/ACT_DR6_CMB_only_v0/ACT_DR6_CMB_only.yaml
+
+# From ACT's own release, github.com/ACTCollaboration/DR6-ACT-lite (act_dr6_cmbonly.py and
+# yamls/act-lcdm.yaml, commit 627aeaf): A_act is the overall calibration, P_act the polarization efficiency.
+# Floated nuisances: default value; Gaussian prior [mean, sigma], which in frequentism becomes a
+# penalty; and bounds [lo, hi] (the flat range) for the profiler or sampler.
+nuisance:
+  A_act: {default: 1.0, prior: [1.0, 0.003], bounds: [0.5, 1.5]}
+  P_act: {default: 1.0, bounds: [0.9, 1.1]}

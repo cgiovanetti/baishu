@@ -1,0 +1,8 @@
+# ACT DR6 lensing, through candl (candl_data v1, from v1.2 of ACT's likelihood). No nuisance parameters.
+
+# Under the candl_data clone. The lens-and-CMB variant, for use alongside primary CMB data: the data
+# are only the lensing bandpowers, but their model is corrected for how the lensing reconstruction
+# responds to the theory CMB spectra, and the covariance leaves out the CMB uncertainty that the
+# primary CMB data constrain. (The lens-only variant, for lensing without primary CMB, is
+# candl_data/ACT_DR6_Lens_v1/ACT_DR6_KK_lens_only.yaml; not used here.)
+likelihood_file: candl_data/ACT_DR6_Lens_v1/ACT_DR6_KK_lens_and_CMB.yaml

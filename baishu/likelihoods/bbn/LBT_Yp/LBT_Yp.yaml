@@ -1,0 +1,27 @@
+# Primordial helium, Aver et al. 2026, "The LBT Y_p Project IV" (arXiv:2601.22238): a Gaussian measurement
+# of Y_p, against the BBN prediction that LINX puts in out.params["Yp_BBN"] (4 Y_He4).
+
+# Measurement: [mean, sigma].
+LBT_Yp_BBN: [0.2458, 0.0013]
+
+# LINX's BBN nuisances. They are inputs to the LINX run (ABCMB's params "tau_n_fac", and "nuclear_rates_q"
+# = [q0, ..., q11]) and do not enter this chi2; they are declared here for their priors, which
+# LikelihoodCombination applies once however many BBN likelihoods declare them. Default value; Gaussian
+# prior [mean, sigma]; bounds [lo, hi], +-5 sigma (ABCMB-k's optimizer box).
+#   tau_n_fac: the neutron lifetime over LINX's 879.4 s; sigma 0.6 s.
+#   q_i: log-normal shift of reaction i's rate, in units of its uncertainty. The 12 reactions of
+#   key_PRIMAT_2023 (ABCMB's default) and key_recommended, in LINX's order.
+nuisance:
+  tau_n_fac: {default: 1.0, prior: [1.0, 0.000682], bounds: [0.99659, 1.00341]}
+  q0:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # n(p,g)d
+  q1:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # d(p,g)3He
+  q2:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # d(d,n)3He
+  q3:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # d(d,p)t
+  q4:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # t(p,g)4He
+  q5:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # t(d,n)4He
+  q6:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # t(a,g)7Li
+  q7:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # 3He(n,p)t
+  q8:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # 3He(d,p)4He
+  q9:        {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # 3He(a,g)7Be
+  q10:       {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # 7Be(n,p)7Li
+  q11:       {default: 0.0, prior: [0.0, 1.0],      bounds: [-5.0, 5.0]}   # 7Li(p,a)4He

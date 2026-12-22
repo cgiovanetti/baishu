@@ -1,0 +1,5 @@
+# A Gaussian measurement of the optical depth to reionization: the stand-in for low-ell EE (SimAll) in runs on mock
+# plik_lite data sets, whose low-ell likelihoods are not Gaussian and cannot be simulated simply.
+
+# Measurement: [mean, sigma]. Planck 2018 TT,TE,EE+lowE+lensing (Planck 2018 VI, arXiv:1807.06209, Table 2).
+tau_reion: [0.0544, 0.0073]

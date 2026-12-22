@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baishu"
+dynamic = ["version"]
+description = "Frequentist profile likelihoods with ABCMB: Levenberg-Marquardt on AD Gauss-Newton curvature, JAX CMB/BAO/BBN likelihoods"
+readme = "README.md"
+requires-python = ">=3.11"
+# TO SETTLE before the first upload: the licence (add `license = "..."` and `license-files = ["LICENSE"]` with a LICENSE
+# file) and the authors.
+authors = [
+    { name = "Cara Giovanetti" },
+]
+maintainers = [{ name = "Cara Giovanetti", email = "cgiovanetti@lbl.gov" }]
+keywords = ["cosmology", "profile likelihood", "frequentist", "CMB", "BBN", "jax", "differentiable"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# abcmb brings jax, equinox, diffrax, interpax and linx-bbn at the versions it pins. The EM-WIMP configs need a LINX with
+# the EM-coupled relic, which no linx-bbn release has yet.
+dependencies = [
+    "abcmb>=1.0.0",
+    "diffrax",
+    "equinox",
+    "interpax",
+    "jax",
+    "lineax",
+    "linx-bbn>=0.2.1",
+    "matplotlib",
+    "numpy",
+    "pyyaml",
+    "scipy",
+]
+
+[project.optional-dependencies]
+planck = ["clipy-like"]          # Planck PR3 likelihoods and P-ACT
+candl = ["candl-like"]           # ACT DR6, P-ACT and SPT-3G
+docs = ["sphinx>=8", "furo", "myst-parser"]
+
+[project.urls]
+Homepage = "https://github.com/cgiovanetti/baishu"
+Documentation = "https://baishu.readthedocs.io"
+Issues = "https://github.com/cgiovanetti/baishu/issues"
+
+[tool.hatch.version]
+path = "baishu/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["baishu"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/baishu", "/README.md"]

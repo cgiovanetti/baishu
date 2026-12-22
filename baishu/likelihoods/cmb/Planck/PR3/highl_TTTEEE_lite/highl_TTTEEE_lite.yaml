@@ -1,0 +1,10 @@
+# Planck 2018 high-ell TT,TE,EE, plik_lite: foregrounds marginalized, one nuisance.
+
+# Under the Planck 2018 baseline release folder (.../baseline/plc_3.0).
+clik_file: hi_l/plik_lite/plik_lite_v22_TTTEEE.clik
+
+# Floated nuisances: default value; Gaussian prior [mean, sigma], which in frequentism becomes a
+# penalty; and bounds [lo, hi] for the profiler or sampler. A_planck is shared by every Planck
+# likelihood, and each declares the same prior; LikelihoodCombination counts it once.
+nuisance:
+  A_planck: {default: 1.0, prior: [1.0, 0.0025], bounds: [0.9, 1.1]}
