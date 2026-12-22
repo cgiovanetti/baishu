@@ -493,6 +493,14 @@ if TOY is None:
     ENGINE = dict(_engine_settings(COMBO, combo))
     ENGINE.setdefault("PE_solver", "fixediter_kvaerno5")   # ABCMB main's fixed-iteration Kvaerno5 (#94), stated
     ENGINE.update(CFG.get("engine", {}) or {})          # config overrides
+    
+    KGRID = os.environ.get("KGRID", "")
+    ENGINE.pop("ksets", None)
+    if KGRID:
+        ENGINE.update(k_grid="sparse", ksets=os.path.abspath(KGRID))
+    else:
+        ENGINE["k_grid"] = "dense"
+
     LMAX = int(ENGINE["l_max"])
     model = Model(user_species=USER_SPECIES,
                   rtol_large_k_PE=RTOL, atol_large_k_PE=RTOL * 1e-2,
