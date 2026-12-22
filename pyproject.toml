@@ -8,10 +8,8 @@ dynamic = ["version"]
 description = "Frequentist profile likelihoods with ABCMB: Levenberg-Marquardt on AD Gauss-Newton curvature, JAX CMB/BAO/BBN likelihoods"
 readme = "README.md"
 requires-python = ">=3.11"
-# TO SETTLE before the first upload: the licence (add `license = "..."` and `license-files = ["LICENSE"]` with a LICENSE
-# file) and the authors.
 authors = [
-    { name = "Cara Giovanetti" },
+    { name = "Eashwar Sivarajan, Zilu Zhou, Cara Giovanetti, Hongwan Liu" },
 ]
 maintainers = [{ name = "Cara Giovanetti", email = "cgiovanetti@lbl.gov" }]
 keywords = ["cosmology", "profile likelihood", "frequentist", "CMB", "BBN", "jax", "differentiable"]
