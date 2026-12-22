@@ -8,14 +8,14 @@
 # same files (cobaya-install planck_2018_highl_plik.TTTEEE planck_2018_lowl.TT planck_2018_lowl.EE),
 # typically under <packages_path>/data/planck_2018/baseline/plc_3.0.
 # Used by: cmb/Planck/PR3/* and cmb/P_ACT/*.
-planck: /scratch/zz1994/planck/baseline/plc_3.0
+planck: # your path here
 
 # The candl_data repository, cloned (git clone https://github.com/Lbalkenhol/candl_data): the folder
 # that holds candl_data/, with ACT_DR6_CMB_only_v0/ and ACT_DR6_Lens_v1/ inside. Checked with v2.0.0.
 # Used by: cmb/ACT/* and cmb/P_ACT/*.
-candl_data: /scratch/zz1994/candl_data/candl_data
+candl_data: # your path here
 
 # The spt_candl_data repository, cloned (git clone https://github.com/SouthPoleTelescope/spt_candl_data):
 # the folder that holds spt_candl_data/, with SPT3G_D1_TnE_v0/ inside. Checked with v3.0.0.
 # Used by: cmb/SPT/*.
-spt_candl_data: /scratch/zz1994/candl_data/spt_candl_data
+spt_candl_data: # your path here
