@@ -114,6 +114,12 @@ class LinxStage(eqx.Module):
     rtol : float
     atol : float
     max_steps : int
+    _values_chunk : callable = eqx.field(static=True)
+    _jac_chunk : callable = eqx.field(static=True)
+    _jac_alone : callable = eqx.field(static=True)
+    _values_row : callable = eqx.field(static=True)
+    _jac_row : callable = eqx.field(static=True)
+    _hessian_row : callable = eqx.field(static=True)
 
     def __init__(self, reaction_net="key_recommended", background=None, background_inputs=None, curv=None,
                  per_row=None, chunk=64, threads=1, row_threads=32, rtol=1e-8, atol=1e-11, max_steps=16384):
@@ -171,6 +177,15 @@ class LinxStage(eqx.Module):
         self.threads = int(threads)
         self.row_threads = int(row_threads)
         self.rtol, self.atol, self.max_steps = rtol, atol, max_steps
+        # The compiled programs close over the stage, so that the LINX models are constants of each program and not
+        # arguments traced with it: as arguments, the vmapped Jacobian is 8% slower. (A bound method passed to filter_jit
+        # directly is a pytree, and its arrays would be traced: hence the lambdas.)
+        self._values_chunk = eqx.filter_jit(jax.vmap(self._one))
+        self._jac_chunk = eqx.filter_jit(jax.vmap(self._one_with_jac))
+        self._jac_alone = eqx.filter_jit(lambda x: self._one_with_jac(x))
+        self._values_row = eqx.filter_jit(lambda x: self._one(x))
+        self._jac_row = eqx.filter_jit(lambda x: self._one_with_jac_fused(x))
+        self._hessian_row = eqx.filter_jit(lambda x: self._one_with_hessian_rows(x))
 
     @property
     def i_tau(self):
@@ -255,30 +270,6 @@ class LinxStage(eqx.Module):
             (y, J), (_, Ka) = jax.jvp(self._one_with_jac_fused, (x,), (jnp.zeros_like(x).at[a].set(1.0),))
             Ks.append(Ka)
         return y, J, jnp.stack(Ks, axis=1)
-
-    @eqx.filter_jit
-    def _values_chunk(self, xc):
-        return jax.vmap(self._one)(xc)
-
-    @eqx.filter_jit
-    def _jac_chunk(self, xc):
-        return jax.vmap(self._one_with_jac)(xc)
-
-    @eqx.filter_jit
-    def _jac_alone(self, x):
-        return self._one_with_jac(x)
-
-    @eqx.filter_jit
-    def _values_row(self, x):
-        return self._one(x)
-
-    @eqx.filter_jit
-    def _jac_row(self, x):
-        return self._one_with_jac_fused(x)
-
-    @eqx.filter_jit
-    def _hessian_row(self, x):
-        return self._one_with_hessian_rows(x)
 
     def _rows(self, fn, x):
         """[fn(row) for the rows of x], on the CPU, the rows dealt over row_threads host threads."""
