@@ -50,6 +50,11 @@ class Likelihood(eqx.Module):
     """
     nuisance_default, nuisance_prior, nuisance_bounds, nuisance_scale = {}, {}, {}, {}   # no nuisances
 
+    @property
+    def l_max(self):
+        """The highest multipole the likelihood reads from the theory's spectra; None if it reads none."""
+        return None
+
     def unpenalized_chi2(self, out, nuisance={}):
         """-2 ln L of the data alone, without the nuisance priors."""
         raise NotImplementedError

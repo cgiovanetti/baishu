@@ -1,7 +1,17 @@
-"""Frequentist profile likelihoods with ABCMB: Levenberg-Marquardt on forward-mode Gauss-Newton curvature, with JAX
-CMB, BAO and BBN likelihoods. The driver is profile_prod.py (run it as a script; its docstring lists the knobs)."""
+"""Differentiable parameter estimation: profile likelihoods by Levenberg-Marquardt on forward-mode Gauss-Newton
+curvature, or sampling with blackjax, on JAX CMB, BAO and BBN likelihoods. Run it as `baishu input.yaml`."""
+import os
+import sys
 import threading
+import warnings
 from pathlib import Path
+
+# equinox runtime errors become NaNs instead of aborting (read by equinox when it is imported): a failed ODE solve is
+# then a NaN chi2, which a step test rejects. A vmapped solve needs it: under vmap a lax.cond runs both branches,
+# and an error check inside an implicit solver's untaken branch would otherwise raise on discarded values.
+os.environ.setdefault("EQX_ON_ERROR", "nan")
+if "equinox" in sys.modules and os.environ["EQX_ON_ERROR"] != "nan":
+    warnings.warn("baishu expects EQX_ON_ERROR=nan; set it before importing equinox, or import baishu first.")
 
 from jax import monitoring as _monitoring
 

@@ -1,6 +1,5 @@
 """Sphinx configuration for the baishu documentation."""
 
-import ast
 import os
 import re
 import sys
@@ -16,14 +15,6 @@ version = release
 project = "baishu"
 author = "Cara Giovanetti"
 copyright = "2026, " + author
-
-# The driver runs when it is imported (it reads PA_CONFIG and its other settings at module level), so autodoc cannot
-# import it: its page shows its module docstring, read from the source.
-with open(os.path.join(ROOT, "baishu", "profile_prod.py")) as f:
-    _driver_doc = ast.get_docstring(ast.parse(f.read()))
-os.makedirs(os.path.join(HERE, "generated"), exist_ok=True)
-with open(os.path.join(HERE, "generated", "profile_prod_docstring.txt"), "w") as f:
-    f.write(_driver_doc + "\n")
 
 extensions = [
     "sphinx.ext.autodoc",

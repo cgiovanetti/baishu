@@ -1,0 +1,22 @@
+# SPT-3G D1 + ACT DR6 + Planck, built as the SPT and ACT papers do: P-ACT (full plik cut to TT ell < 1000 and TE, EE
+# ell < 600, then ACT DR6 lite) + SPT-3G D1 lite + low-ell TT and EE + Planck lensing.
+# SPT is the lite likelihood: the multifrequency one has 43 nuisances, 17 of them with flat priors, which the nuisance
+# fit does not converge on. ACT DR6 lensing is left out: it cannot be combined with Planck lensing as two independent
+# likelihoods.
+likelihood:
+  cmb.P_ACT.P_ACT_TTTEEE:
+  cmb.SPT.SPT3G_D1_lite:
+  cmb.Planck.PR3.lowl_TT:
+  cmb.Planck.PR3.lowl_EE:
+  cmb.Planck.PR3.lensing:
+
+theory:
+  abcmb:
+    lensing: true
+    nonlinear: halofit
+    delta_l_max: 5000           # unlensed and lensing-potential spectra this far beyond l_max (ACT's CLASS settings)
+    l_max_g: 40
+    l_max_pol_g: 60
+    use_bessel_tables: false    # ABCMB's tables stop at ell = 5000
+    # l_max: by default the highest multipole the likelihoods read (where ACT's windows end)
+    # ksets: /path/to/kset.json   # a sparse k design; ABCMB's own stops at k = 1.03 / Mpc, short of what this needs

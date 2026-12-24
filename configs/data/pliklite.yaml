@@ -1,0 +1,15 @@
+# Planck 2018 plik_lite TT,TE,EE (one nuisance, A_planck) + a Gaussian on tau_reion in place of low-ell EE: a
+# combination whose data can be simulated (Herold, Ferreira & Heinrich 2025, arXiv:2408.07700). For a mock data set,
+# give the likelihoods its values, e.g.
+#   cmb.Planck.PR3.highl_TTTEEE_lite: {clik: /path/to/mock.clik, nuisance_prior: {A_planck: [1.001, 0.0025]}}
+#   cmb.Planck.PR3.tau_prior: {mean: 0.052}
+likelihood:
+  cmb.Planck.PR3.highl_TTTEEE_lite:
+  cmb.Planck.PR3.tau_prior:
+
+theory:
+  abcmb:
+    lensing: true
+    nonlinear: halofit
+    l_max_g: 12
+    l_max_pol_g: 10

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "baishu"
 dynamic = ["version"]
-description = "Frequentist profile likelihoods with ABCMB: Levenberg-Marquardt on AD Gauss-Newton curvature, JAX CMB/BAO/BBN likelihoods"
+description = "Differentiable parameter estimation: profile likelihoods and sampling on JAX CMB, BAO and BBN likelihoods"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -20,8 +20,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
     "Topic :: Scientific/Engineering :: Physics",
 ]
-# abcmb brings jax, equinox, diffrax, interpax and linx-bbn at the versions it pins. The EM-WIMP configs need a LINX with
-# the EM-coupled relic, which no linx-bbn release has yet.
+# abcmb brings jax, equinox, diffrax, interpax and linx-bbn at the versions it pins.
 dependencies = [
     "abcmb>=1.0.0",
     "diffrax",
@@ -33,13 +32,16 @@ dependencies = [
     "matplotlib",
     "numpy",
     "pyyaml",
-    "scipy",
 ]
 
 [project.optional-dependencies]
 planck = ["clipy-like"]          # Planck PR3 likelihoods and P-ACT
 candl = ["candl-like"]           # ACT DR6, P-ACT and SPT-3G
+sample = ["blackjax"]         # the sampler block
 docs = ["sphinx>=8", "furo", "myst-parser"]
+
+[project.scripts]
+baishu = "baishu.run:main"
 
 [project.urls]
 Homepage = "https://github.com/cgiovanetti/baishu"

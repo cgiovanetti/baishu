@@ -45,6 +45,10 @@ class lowl_EE(Likelihood):
         # Spline coefficients once, here: inside the traced function they make the compile very slow.
         self.ee_derivs = Interpolator1D(self.ee_nodes, self.ee_table, method="cubic").derivs["fx"]
 
+    @property
+    def l_max(self):
+        return int(self.ee_lmax)
+
     def unpenalized_chi2(self, out, nuisance={}):
         """clipy's SimAll with its floor lookup replaced by a spline: x = D_ell / A_planck^2 / step."""
         nuis = self.nuisance_default | nuisance

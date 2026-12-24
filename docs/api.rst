@@ -1,16 +1,48 @@
 API reference
 =============
 
+Running
+-------
+
+.. autosummary::
+   :toctree: generated
+
+   baishu.run
+   baishu.input
+   baishu.parameters
+   baishu.objective
+
 Profiling
 ---------
 
 .. autosummary::
    :toctree: generated
 
-   baishu.lm_tools
-   baishu.profiling
-   baishu.presets
-   baishu.linx_batch
+   baishu.profiler
+   baishu.profiler_helpers
+   baishu.lm
+   baishu.multistart
+   baishu.intervals
+   baishu.nuisance
+   baishu.output
+
+Sampling
+--------
+
+.. autosummary::
+   :toctree: generated
+
+   baishu.sampler
+
+Theory
+------
+
+.. autosummary::
+   :toctree: generated
+
+   baishu.theory
+   baishu.theory.abcmb
+   baishu.theory.linx
 
 Likelihood framework
 --------------------

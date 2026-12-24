@@ -41,6 +41,10 @@ class ACT_DR6_lensing(Likelihood):
         # The highest ell candl reads of each spectrum: "kk", TT, TE, EE and BB.
         self.ell_max = tuple((s, int(l)) for s, l in self.like.requirements_dict["Dl"].items())
 
+    @property
+    def l_max(self):
+        return max(l for _, l in self.ell_max)
+
     def unpenalized_chi2(self, out, nuisance={}):
         if getattr(out, "Clpp", None) is None:
             raise ValueError("The Output has no Clpp: build the ABCMB Model with lensing=True.")

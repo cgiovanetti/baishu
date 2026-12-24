@@ -33,6 +33,10 @@ class lowl_TT(Likelihood):
         assert [l >= 0 for l in self.lkl.lmax] == [True, False, False, False, False, False]
         self.lmax = int(max(self.lkl.lmax))
 
+    @property
+    def l_max(self):
+        return self.lmax
+
     def unpenalized_chi2(self, out, nuisance={}):
         nuis = self.nuisance_default | nuisance
         tcmb2 = (out.params["TCMB0"] / kB * 1e6)**2

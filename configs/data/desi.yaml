@@ -1,0 +1,3 @@
+# DESI DR2 BAO, all tracers. Add it to a CMB data set: baishu model.yaml data/planck.yaml data/desi.yaml
+likelihood:
+  bao.DESI.DR2_BAO:

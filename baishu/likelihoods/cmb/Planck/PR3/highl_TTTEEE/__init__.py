@@ -40,6 +40,10 @@ class highl_TTTEEE(Likelihood):
         assert [l >= 0 for l in self.lkl.lmax] == [True, True, False, True, False, False]
         self.lmax = int(max(self.lkl.lmax))
 
+    @property
+    def l_max(self):
+        return self.lmax
+
     def unpenalized_chi2(self, out, nuisance={}):
         """nuisance overrides any floated or fixed default; anything left out keeps its default."""
         nuis = self.nuisance_default | self.fixed | nuisance

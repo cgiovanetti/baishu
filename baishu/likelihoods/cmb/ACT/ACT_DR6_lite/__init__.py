@@ -49,6 +49,10 @@ class ACT_DR6_lite(Likelihood):
         weight = np.abs(np.asarray(self.like.window_functions)).sum(axis=(0, 2))   # per theory ell
         self.ell_needed = int(np.asarray(self.ell)[np.nonzero(weight)[0].max()])
 
+    @property
+    def l_max(self):
+        return self.ell_needed
+
     def unpenalized_chi2(self, out, nuisance={}):
         nuis = self.nuisance_default | nuisance
 

@@ -1,8 +1,31 @@
-The driver
-==========
+Running baishu
+==============
 
-``baishu/profile_prod.py`` is run as a script, configured by a config file (``PA_CONFIG``) and environment variables.
-It reads them when it is imported, so its documentation is its module docstring, reproduced here.
+A run is described by one YAML input file, or by several that are merged::
 
-.. literalinclude:: generated/profile_prod_docstring.txt
-   :language: none
+    baishu model.yaml data.yaml -o chains/run -s profile.npts=7
+
+.. automodule:: baishu.input
+   :no-members:
+
+The parameters
+--------------
+
+.. automodule:: baishu.parameters
+   :no-members:
+
+Profile options
+---------------
+
+The options of the ``profile`` block and their defaults:
+
+.. literalinclude:: ../baishu/input.py
+   :pyobject: load_profile_specs
+   :language: python
+
+Sampler options
+---------------
+
+.. literalinclude:: ../baishu/input.py
+   :pyobject: load_sampler_specs
+   :language: python

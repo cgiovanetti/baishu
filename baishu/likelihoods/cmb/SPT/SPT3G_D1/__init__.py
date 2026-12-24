@@ -44,6 +44,10 @@ class SPT3G_D1(Likelihood):
         assert set(self.like.required_nuisance_parameters) == set(self.nuisance_default)
         self.ell = jnp.arange(2, self.like.ell_max + 1)   # candl's theory grid starts at ell = 2
 
+    @property
+    def l_max(self):
+        return int(self.ell[-1])
+
     def unpenalized_chi2(self, out, nuisance={}):
         nuis = self.nuisance_default | nuisance
 

@@ -1,0 +1,15 @@
+# Planck 2018: full plik TT,TE,EE + low-ell TT (Commander) + low-ell EE (SimAll) + lensing.
+likelihood:
+  cmb.Planck.PR3.highl_TTTEEE:
+  cmb.Planck.PR3.lowl_TT:
+  cmb.Planck.PR3.lowl_EE:
+  cmb.Planck.PR3.lensing:
+
+theory:
+  abcmb:
+    lensing: true
+    nonlinear: halofit      # the lensing likelihood reads the lensing potential
+    l_max_g: 12
+    l_max_pol_g: 10
+    # l_max: by default the highest multipole the likelihoods read
+    # ksets: /path/to/kset.json    # a sparse k design (ABCMB's ksets); without it the dense grid, ~2x slower

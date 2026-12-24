@@ -68,6 +68,10 @@ class P_ACT_TTTEEE(Likelihood):
         weight = sum(np.abs(np.asarray(w)).sum(axis=1) for w in self.act.window_functions)
         self.act_ell_needed = int(np.asarray(self.act_ell)[np.nonzero(weight)[0].max()])
 
+    @property
+    def l_max(self):
+        return max(self.plik_lmax, self.act_ell_needed)
+
     def unpenalized_chi2(self, out, nuisance={}):
         """nuisance overrides any floated or fixed default; anything left out keeps its default."""
         nuis = self.nuisance_default | self.fixed | nuisance

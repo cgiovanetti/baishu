@@ -1,0 +1,29 @@
+# LCDM with one 0.06 eV neutrino and no BBN data, for comparison with published CMB results. YHe, Neff and
+# T_nu_massless come from LINX at Delta_Neff_init = 0 with its nuisances at their reference values (BBN consistency).
+# ref / scale: Planck 2018 TT,TE,EE+lowE+lensing.
+theory:
+  abcmb:
+    user_species: [MassiveNeutrino]
+  linx:
+    reaction_net: key_recommended
+
+params:
+  h:         {ref: 0.6736,  scale: 0.0054}
+  omega_b:   {ref: 0.02237, scale: 0.00015}
+  omega_cdm: {ref: 0.1200,  scale: 0.0012}
+  n_s:       {ref: 0.9649,  scale: 0.0042}
+  ln10As:    {ref: 3.044,   scale: 0.014, drop: true}
+  tau_reion: {ref: 0.0544,  scale: 0.0073}
+  A_s: {value: "lambda ln10As: jnp.exp(ln10As) / 1e10"}
+  TCMB0: 2.34865418e-4
+  N_nu_massive: 1
+  T_nu_massive: 0.71611
+  m_nu_massive: 0.06
+  Delta_z_reion: 0.5
+  z_reion_He: 3.5
+  Delta_z_reion_He: 0.5
+  exp_reion: 1.5
+
+profile:
+  npts: 29
+  nsig: 3.5

@@ -34,6 +34,10 @@ class lensing(Likelihood):
         assert [l >= 0 for l in self.lkl.lmax] == [True, True, True, False, True, False, False]
         self.lmax = int(max(self.lkl.lmax))
 
+    @property
+    def l_max(self):
+        return self.lmax
+
     def unpenalized_chi2(self, out, nuisance={}):
         nuis = self.nuisance_default | nuisance
         if getattr(out, "Clpp", None) is None:
